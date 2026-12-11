@@ -95,18 +95,29 @@ Load [map.md](reference/map.md) and [how-to-use-diataxis.md](reference/how-to-us
 | Reference | Application, work | "What is...?" | Austere description, structured like the product | Describe neutrally, accurately, and completely. Mirror the machinery's structure. Use consistent patterns. Include illustrative examples. | Explain. Instruct beyond bare usage. Offer opinion. | [reference.md](reference/reference.md) |
 | Explanation | Acquisition, study | "Can you tell me about...?" | Discursive, reflective discussion of a topic | Provide context and background. Discuss alternatives, reasons, and the bigger picture. Stay bounded to one topic. | Instruct. Be required reading before the reader can act. | [explanation.md](reference/explanation.md) |
 
+## Quick reference: titles and language
+
+Each type page has a "language of" section with the full list. These are the patterns to reach for first.
+
+| Type | Title | Language |
+|---|---|---|
+| Tutorial | Names what the learner will build or do | First-person plural: "In this tutorial, we will...". Unambiguous sequence: "First, do x. Now, do y." Set expectations: "The output should look something like...". |
+| How-to guide | "How to [achieve the goal]". Not a gerund ("Integrating X") and not a bare noun ("X"), which could be about whether or what instead of how. | "This guide shows you how to...". Conditional imperatives: "If you want x, do y. To achieve w, do z." Defer options: "Refer to the x reference for a full list of options." |
+| Reference | Names the machinery it describes | State facts: "Sub-commands are: a, b, c." Warn plainly: "You must use a. Never d." |
+| Explanation | Reads naturally with "About" in front: "About user authentication" | Give reasons: "The reason for x is because historically, y...". Weigh alternatives: "Some users prefer w (because z). This can be a good approach, but...". |
+
 ## Common mistakes
 
-| Mistake | Fix |
-|---|---|
-| Docs organized by product area, with only one type split out | Improve pages one at a time by type. Move pages under a type heading once several of that type exist, rather than reorganizing the whole top level at once. |
-| A getting-started page lists commands with no stated outcome and nothing built | Rewrite as a tutorial with one concrete goal the learner achieves, and a visible result at every step. |
-| Explanation, such as "why this design", embedded in a reference page | Move it to an explanation page. Leave at most one link-out sentence behind. |
-| How-to procedures, such as "retrying an operation", embedded in a reference page | Move the procedure to its own how-to guide. Reference states facts only. |
-| A review ranks type-mixing as a minor style note | Report type-mixing as the primary structural finding, right after any factual errors. Most other structural findings follow from it. |
-| A getting-started or tutorial page opens with a design-philosophy paragraph | A tutorial must not explain. Move the paragraph to an explanation page and link to it from the tutorial. |
-| A tutorial teaches by explaining a concept instead of having the learner do something | Replace the exposition with a step the learner performs and a result they observe. |
-| A reference page justifies or opines on a design choice | Move the justification to explanation. Reference only describes. |
+| Mistake | Why it fails | Fix |
+|---|---|---|
+| Docs organized by product area, with only one type split out | A product-feature structure has no place for the reader's need, so types blur together inside each feature section. | Improve pages one at a time by type. Move pages under a type heading once several of that type exist, rather than reorganizing the whole top level at once. |
+| A getting-started page lists commands with no stated outcome and nothing built | The learner gets no sense of achievement and sees no meaningful results to connect cause and effect. | Rewrite as a tutorial with one concrete goal the learner achieves, and a visible result at every step. |
+| Explanation, such as "why this design", embedded in a reference page | A reader consulting reference wants facts and does not want to be confronted by interpretation. | Move it to an explanation page. Leave at most one link-out sentence behind. |
+| How-to procedures, such as "retrying an operation", embedded in a reference page | A reader looking up facts does not want to be confronted by instructions, and a procedure buried in reference is hard to find when the reader needs it. | Move the procedure to its own how-to guide. Reference states facts only. |
+| A review ranks type-mixing as a minor style note | Blurred boundaries between types are at the heart of most documentation problems, and they cause the structural problems that follow. | Report type-mixing as the primary structural finding, right after any factual errors. Most other structural findings follow from it. |
+| A getting-started or tutorial page opens with a design-philosophy paragraph | The learner is focused on doing. Explanation distracts their attention and blocks their learning. | A tutorial must not explain. Move the paragraph to an explanation page and link to it from the tutorial. |
+| A tutorial teaches by explaining a concept instead of having the learner do something | A learner learns through the activities they do, not from what the tutor says or shows. | Replace the exposition with a step the learner performs and a result they observe. |
+| A reference page justifies or opines on a design choice | A reader looking up facts does not want opinion or speculation, and reference is only useful if the reader can rely on it. | Move the justification to explanation. Reference only describes. |
 
 ## Reference files
 
