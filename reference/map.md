@@ -1,14 +1,14 @@
 <!--
 Source: https://diataxis.fr/map/
-Upstream commit: 957c09ca40b4a1edc23874f713e01937d50d54d5
-Converted: 2026-09-23
+Upstream commit: 6834e5d275f76e693d8997ae8c0eaae26a95a4aa
+Converted: 2026-12-22
 -->
 
 # The map
 
 One reason Diátaxis is effective as a guide to organising documentation is that it describes a **two-dimensional structure**, rather than a *list*.
 
-*Figure: diataxis.png*
+*Figure: The Diátaxis map of documentation types.* The map is defined by two axes that divide it into four quadrants. Above and below, documentation that directs actions versus documentation that describes what is the case. Left and right, documentation that serves development of skill versus documentation that serves application of skill. This gives us four kinds of documentation. Top left: learning-oriented tutorials. Top right: goal-oriented how-to guides. Bottom right: information-oriented reference. Bottom left: understanding-oriented explanation.
 
 It specifies its types of documentation in such a way that the structure naturally helps guide and shape the material it contains.
 
@@ -41,26 +41,26 @@ A clear advantage of organising material this way is that it provides both clear
 
 Each piece of content is of a kind that not only has one particular job to do, that job is also clearly distinguished from and contrasted with the other functions of documentation.
 
-## Blur
+## Blur and collapse
 
 Most documentation systems and authors recognise at least some of these distinctions and try to observe them in practice.
 
-*Figure: partial-collapse.png*
+*Figure: Partial collapse of the structure.* Concepts and intentions from adjacent quadrants blur and overlap with each other; the documentation's purposes and forms become confused and indistinct.
 
 However, there is a kind of natural affinity between each of the different forms of documentation and its neighbours on the map, and a natural tendency to blur the distinctions (that can be seen repeatedly in examples of documentation).
 
 |                                 |           |               |
 |---------------------------------|-----------|---------------|
-| guide action                    | tutorials | how-to guides |
-| serve the application of skill  | reference | how-to guides |
-| contain propositional knowledge | reference | explanation   |
-| serve the acquisition of skill  | tutorials | explanation   |
+| directs action                  | tutorials | how-to guides |
+| serve the development of skill  | reference | how-to guides |
+| describe what is the case       | reference | explanation   |
+| serves the development of skill | tutorials | explanation   |
 
 When these distinctions are allowed to blur, the different kinds of documentation bleed into each other. Writing style and content make their way into inappropriate places. It also causes structural problems, which make it even more difficult to maintain the discipline of appropriate writing.
 
-*Figure: total-collapse.png*
+*Figure: Total collapse of the structure.* All structure breaks down; even the idea of purpose in writing is lost in the confusion.
 
-In the worst case there is a complete or partial collapse of tutorials and how-to guides into each other, making it impossible to meet the needs served by either.
+In the worst case there is a complete collapse of different forms into each other, making it impossible to meet the needs served by either.
 
 ------------------------------------------------------------------------
 
@@ -71,8 +71,6 @@ Diátaxis is intended to help documentation better serve users in their *cycle o
 This phrase should not be understood too literally. It is not the case that a user must encounter the different kinds of documentation in the order *tutorials* \> *how-to guides* \> *technical reference* \> *explanation*. In practice, an actual user may enter the documentation anywhere in search of guidance on some particular subject, and what they want to read will change from moment to moment as they use your documentation.
 
 However, the idea of a cycle of documentation needs, that proceeds through different phases, is sound and corresponds to the way that people actually do become expert in a craft. There is a sense and meaning to this ordering.
-
-*Figure: map-movement.png*
 
 - *learning-oriented phase*: We begin by learning, and learning a skill means diving straight in to do it - under the guidance of a teacher, if we're lucky.
 - *goal-oriented phase*: Next we want to put the skill to work.

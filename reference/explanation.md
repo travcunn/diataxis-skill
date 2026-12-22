@@ -1,7 +1,7 @@
 <!--
 Source: https://diataxis.fr/explanation/
-Upstream commit: 957c09ca40b4a1edc23874f713e01937d50d54d5
-Converted: 2026-09-23
+Upstream commit: 6834e5d275f76e693d8997ae8c0eaae26a95a4aa
+Converted: 2026-12-22
 -->
 
 # Explanation
@@ -12,7 +12,7 @@ Explanation is a discursive treatment of a subject, that permits *reflection*. E
 
 Explanation deepens and broadens the reader's understanding of a subject. It brings clarity, light and context.
 
-*Figure: overview-explanation.png*
+*Figure: Explanation.* Explanation describes what is, and serves the development of skill. It is understanding-oriented.
 
 The concept of *reflection* is important. Reflection occurs *after* something else, and depends on something else, yet at the same time brings something new - shines a new light - on the subject matter.
 
@@ -98,7 +98,7 @@ One risk of explanation is that it tends to absorb other things. The writer, int
 Explain.
 
 *W is better than z, because ...*  
-Offer judgements and even opinions where appropriate..
+Offer judgements and even opinions where appropriate.
 
 *An x in system y is analogous to a w in system z. However ...*  
 Provide context that helps the reader.

@@ -1,7 +1,7 @@
 <!--
 Source: https://diataxis.fr/theory/
-Upstream commit: 957c09ca40b4a1edc23874f713e01937d50d54d5
-Converted: 2026-09-23
+Upstream commit: 6834e5d275f76e693d8997ae8c0eaae26a95a4aa
+Converted: 2026-12-22
 -->
 
 # Understanding Diátaxis
@@ -26,7 +26,6 @@ Diátaxis aims to place documentation practice on a more rigorous theoretical fo
 
 These pages dig deeper into the thinking that underpins Diátaxis.
 
-- [Foundations](foundations.md) - *why* Diátaxis works
 - [The map](map.md) - documentation in two dimensions
 - [Towards a theory of quality in documentation](quality.md)
 

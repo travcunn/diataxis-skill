@@ -1,7 +1,7 @@
 <!--
 Source: https://diataxis.fr/
-Upstream commit: 957c09ca40b4a1edc23874f713e01937d50d54d5
-Converted: 2026-09-23
+Upstream commit: 6834e5d275f76e693d8997ae8c0eaae26a95a4aa
+Converted: 2026-12-22
 -->
 
 # Diátaxis
@@ -18,7 +18,7 @@ It prescribes approaches to content, architecture and form that emerge from a sy
 
 Diátaxis identifies four distinct needs, and four corresponding forms of documentation - *tutorials*, *how-to guides*, *technical reference* and *explanation*. It places them in a systematic relationship, and proposes that documentation should itself be organised around the structures of those needs.
 
-*Figure: diataxis.png*
+*Figure: The Diátaxis map of documentation types.* The map is defined by two axes that divide it into four quadrants. Above and below, documentation that directs actions versus documentation that describes what is the case. Left and right, documentation that serves development of skill versus documentation that serves application of skill. This gives us four kinds of documentation. Top left: learning-oriented tutorials. Top right: goal-oriented how-to guides. Bottom right: information-oriented reference. Bottom left: understanding-oriented explanation.
 
 > *Diátaxis*, from the Ancient Greek δῐᾰ́τᾰξῐς: *dia* ("across") and *taxis* ("arrangement").
 

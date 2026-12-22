@@ -1,7 +1,7 @@
 <!--
 Source: https://diataxis.fr/quality/
-Upstream commit: 957c09ca40b4a1edc23874f713e01937d50d54d5
-Converted: 2026-09-23
+Upstream commit: 6834e5d275f76e693d8997ae8c0eaae26a95a4aa
+Converted: 2026-12-22
 -->
 
 # Towards a theory of quality in documentation
@@ -72,7 +72,7 @@ Consider how we judge the quality of say, clothing. Clothes must have *functiona
 
 There are other characteristics of quality in clothing that can't simply be measured objectively, and to recognise those characteristics, we need to have an understanding of clothing. The quality of materials or workmanship isn't always immediately obvious. Being able to judge that an item of clothing hangs well, moves well or has been expertly shaped requires developing at least a basic eye for those things. And these are its characteristics of *deep quality*.
 
-But: even someone who can't recognise, or fails to understand, those characteristics - who cannot say *what* they are - can still recognise very well *that* the clothing is excellent, because they find it that **it feels good to wear**, because it's such that they want to wear it. No expertise is required to realise that clothing does or doesn't feel comfortable as you move in it, that it fits and moves with you well. *Your body knows it*.
+But: even someone who can't recognise, or fails to understand, those characteristics - who cannot say *what* they are - can still recognise very well *that* the clothing is excellent, because they find that **it feels good to wear**, because it's such that they want to wear it. No expertise is required to realise that clothing does or doesn't feel comfortable as you move in it, that it fits and moves with you well. *Your body knows it*.
 
 And it's the same in documentation. Perhaps you need to be a connoisseur to recognise *what* it is that makes some documentation excellent, but that's not necessary to be able to realise *that* it is excellent. Good documentation **feels good**; you feel pleasure and satisfaction when you use it - it feels like it fits and moves with you.
 

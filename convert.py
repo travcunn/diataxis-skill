@@ -11,11 +11,11 @@ Approach
 --------
 Sphinx/docutils has directives and roles that pandoc's rst reader either
 does not understand (toctree, meta, sidebar, grid, grid-item, rst-class,
-cssclass) or renders in a way that loses information once flattened to
-plain gfm text (:doc:/:ref:/:term: roles, which pandoc renders as bare
-code-spans with the role stripped). Rather than patch pandoc's output
-after the fact for every case, most of the real work happens in a
-PRE-PROCESSING pass over the raw .rst text:
+cssclass, diataxis-diagram) or renders in a way that loses information
+once flattened to plain gfm text (:doc:/:ref:/:term: roles, which pandoc
+renders as bare code-spans with the role stripped). Rather than patch
+pandoc's output after the fact for every case, most of the real work
+happens in a PRE-PROCESSING pass over the raw .rst text:
 
   * :doc:/:ref:/:term: roles and toctree entries are resolved to their
     final Markdown link (or plain text, for anchors with no page of
@@ -25,10 +25,16 @@ PRE-PROCESSING pass over the raw .rst text:
   * .. image:: / .. figure:: directives are replaced with a plain
     italic "Figure: <file>" note (plus any caption text, preserved
     verbatim) before pandoc sees them.
+  * .. diataxis-diagram:: (upstream's own HTML diagram extension) becomes
+    an italic "Figure: <title>." note followed by the diagram's text
+    description.
+  * .. include:: is replaced with the included file. Sphinx resolves a
+    leading "/" against the source root, which pandoc cannot do.
   * .. rubric:: text is flattened to an ordinary paragraph, because
     pandoc's rst reader wraps rubric content in its own bold span,
     which collides with **bold** markup already inside the text.
-  * .. meta:: blocks are dropped outright.
+  * .. meta:: blocks and Sphinx page metadata (:orphan:) are dropped
+    outright.
 
 Everything pandoc DOES understand natively (list-table, epigraph,
 external hyperlinks, emphasis, literals) is left alone and only
@@ -41,6 +47,10 @@ pandoc's generic "unknown directive" fallback -- it turns each into a
 POST-PROCESSING pass turns those divs into GitHub blockquotes (sidebar
 and any real admonitions) or simply unwraps them (grid/grid-item/
 rst-class/cssclass), discarding only the wrapper, never the content.
+
+A directive this script has not been taught about is an error, because
+pandoc would pass it through as junk or drop its content. Every page is
+converted before any file is written, so a failed run changes nothing.
 """
 from __future__ import annotations
 
@@ -195,6 +205,37 @@ def _dedent_block(block_lines: list[str]) -> list[str]:
     return [l[m:] if l.strip() != "" else "" for l in block_lines]
 
 
+def _indent_block(block_lines: list[str], indent: int) -> list[str]:
+    return [f"{' ' * indent}{l}" if l.strip() != "" else "" for l in block_lines]
+
+
+OPTION_RE = re.compile(r"^:([a-z-]+):\s*(.*)$")
+
+
+def _parse_block(
+    lines: list[str], start: int, base_indent: int
+) -> tuple[dict[str, str], list[str], int]:
+    """Read the block under the directive line at `start`. Returns its
+    options, its dedented body, and the index of the first line after it.
+    An option's continuation lines are kept, separated by newlines."""
+    end = _block_extent(lines, start, base_indent)
+    block = _dedent_block(lines[start + 1 : end])
+    options: dict[str, str] = {}
+    name = ""
+    idx = 0
+    while idx < len(block) and block[idx] != "":
+        m = OPTION_RE.match(block[idx])
+        if m:
+            name = m.group(1)
+            options[name] = m.group(2)
+        elif name:
+            options[name] += f"\n{block[idx].strip()}"
+        else:
+            break
+        idx += 1
+    return options, block[idx:], end
+
+
 def _strip_meta(lines: list[str], i: int, base_indent: int) -> tuple[list[str], int]:
     end = _block_extent(lines, i, base_indent)
     return [], end
@@ -203,19 +244,10 @@ def _strip_meta(lines: list[str], i: int, base_indent: int) -> tuple[list[str], 
 def _process_toctree(
     lines: list[str], i: int, base_indent: int, resolver: RoleResolver
 ) -> tuple[list[str], int]:
-    end = _block_extent(lines, i, base_indent)
-    block = lines[i + 1 : end]
+    options, body, end = _parse_block(lines, i, base_indent)
+    entries = [l.strip() for l in body if l.strip() != ""]
 
-    hidden = any(re.match(r"^\s*:hidden:\s*$", l) for l in block)
-
-    idx = 0
-    while idx < len(block) and block[idx].strip().startswith(":"):
-        idx += 1
-    while idx < len(block) and block[idx].strip() == "":
-        idx += 1
-    entries = [l.strip() for l in block[idx:] if l.strip() != ""]
-
-    if hidden or not entries:
+    if "hidden" in options or not entries:
         return [], end
 
     indent_str = " " * base_indent
@@ -243,26 +275,42 @@ def _process_rubric(lines: list[str], i: int, base_indent: int) -> tuple[list[st
 def _process_image_or_figure(
     lines: list[str], i: int, base_indent: int
 ) -> tuple[list[str], int]:
-    end = _block_extent(lines, i, base_indent)
-    header = lines[i]
-    m = re.match(r"^ *\.\.\s+(?:image|figure)::\s*(\S+)\s*$", header)
+    m = re.match(r"^ *\.\.\s+(?:image|figure)::\s*(\S+)\s*$", lines[i])
     assert m is not None
     basename = m.group(1).rsplit("/", 1)[-1]
+    _, caption, end = _parse_block(lines, i, base_indent)
+    return _indent_block([f"*Figure: {basename}*", "", *caption, ""], base_indent), end
 
-    block = lines[i + 1 : end]
-    idx = 0
-    while idx < len(block) and block[idx].strip().startswith(":"):
-        idx += 1
-    while idx < len(block) and block[idx].strip() == "":
-        idx += 1
-    caption = _dedent_block(block[idx:])
 
-    indent_str = " " * base_indent
-    out = [f"{indent_str}*Figure: {basename}*", ""]
-    if any(l.strip() for l in caption):
-        out.extend(f"{indent_str}{l}" if l.strip() else "" for l in caption)
-        out.append("")
-    return out, end
+def _process_diagram(lines: list[str], i: int, base_indent: int) -> tuple[list[str], int]:
+    """A diagram's title and description are its text alternative upstream.
+    The `:name-top-left: Tutorials` lines in the body only place labels on
+    the drawing, so they are dropped. Any prose in the body is kept."""
+    options, body, end = _parse_block(lines, i, base_indent)
+    for name in ("title", "desc"):
+        if not options.get(name):
+            raise ValueError(f"diataxis-diagram has no :{name}: option")
+    # Description lines are separate statements, not always punctuated.
+    desc = re.sub(r"(?<![.,;:!?])\n(?=[A-Z])", ". ", options["desc"].strip())
+    desc = desc.replace("\n", " ")
+    prose = [l for l in body if not OPTION_RE.match(l)]
+    out = [f"*Figure: {options['title']}.* {desc}", "", *prose, ""]
+    return _indent_block(out, base_indent), end
+
+
+def _process_include(
+    lines: list[str], i: int, base_indent: int, resolver: RoleResolver, source_root: Path
+) -> tuple[list[str], int]:
+    options, _, end = _parse_block(lines, i, base_indent)
+    target = lines[i].split("::", 1)[1].strip()
+    if options:
+        raise ValueError(f"include {target} uses options, which are not supported")
+    root = source_root.resolve()
+    path = (root / target.lstrip("/")).resolve()
+    if not (path.is_relative_to(root) and path.is_file()):
+        raise ValueError(f"include {target} is not a file under the source root")
+    included = preprocess_rst(path.read_text(encoding="utf-8"), resolver, source_root)
+    return _indent_block(included.split("\n"), base_indent), end
 
 
 def _strip_grid_argument(lines: list[str], i: int, base_indent: int) -> tuple[list[str], int]:
@@ -275,48 +323,50 @@ def _strip_grid_argument(lines: list[str], i: int, base_indent: int) -> tuple[li
     return [f"{' ' * base_indent}..  grid::"], i + 1
 
 
-DIRECTIVE_RE = re.compile(r"^( *)\.\.\s+([a-zA-Z_-]+)::")
+DIRECTIVE_RE = re.compile(r"^( *)\.\.\s+([a-zA-Z_:-]+?)::")
+
+# Directives handed to pandoc as they are. It understands list-table and
+# epigraph, and wraps the others in a <div> that transform_divs() deals with.
+PANDOC_DIRECTIVES = {"list-table", "epigraph", "grid-item", "rst-class", "cssclass"}
+
+PAGE_METADATA_RE = re.compile(r"\A(?::[a-z-]+:.*\n)+")
 
 
-def preprocess_rst(text: str, resolver: RoleResolver) -> str:
+def preprocess_rst(text: str, resolver: RoleResolver, source_root: Path) -> str:
+    text = PAGE_METADATA_RE.sub("", text)
     text = substitute_inline_roles(text, resolver)
 
     lines = text.split("\n")
     out: list[str] = []
     i = 0
-    n = len(lines)
-    while i < n:
+    while i < len(lines):
         m = DIRECTIVE_RE.match(lines[i])
-        if m:
-            base_indent = len(m.group(1))
-            name = m.group(2)
-            if name == "meta":
-                repl, end = _strip_meta(lines, i, base_indent)
-                out.extend(repl)
-                i = end
-                continue
-            if name == "toctree":
-                repl, end = _process_toctree(lines, i, base_indent, resolver)
-                out.extend(repl)
-                i = end
-                continue
-            if name == "rubric":
-                repl, end = _process_rubric(lines, i, base_indent)
-                out.extend(repl)
-                i = end
-                continue
-            if name in ("image", "figure"):
-                repl, end = _process_image_or_figure(lines, i, base_indent)
-                out.extend(repl)
-                i = end
-                continue
-            if name == "grid":
-                repl, end = _strip_grid_argument(lines, i, base_indent)
-                out.extend(repl)
-                i = end
-                continue
-        out.append(lines[i])
-        i += 1
+        if not m:
+            out.append(lines[i])
+            i += 1
+            continue
+
+        base_indent = len(m.group(1))
+        name = m.group(2)
+        if name == "meta":
+            repl, i = _strip_meta(lines, i, base_indent)
+        elif name == "toctree":
+            repl, i = _process_toctree(lines, i, base_indent, resolver)
+        elif name == "rubric":
+            repl, i = _process_rubric(lines, i, base_indent)
+        elif name in ("image", "figure"):
+            repl, i = _process_image_or_figure(lines, i, base_indent)
+        elif name == "diataxis-diagram":
+            repl, i = _process_diagram(lines, i, base_indent)
+        elif name == "include":
+            repl, i = _process_include(lines, i, base_indent, resolver, source_root)
+        elif name == "grid":
+            repl, i = _strip_grid_argument(lines, i, base_indent)
+        elif name in PANDOC_DIRECTIVES or name in BLOCKQUOTE_DIV_CLASSES:
+            repl, i = [lines[i]], i + 1
+        else:
+            raise ValueError(f"no conversion for directive {name!r}. Teach preprocess_rst() about it.")
+        out.extend(repl)
     return "\n".join(out)
 
 
@@ -324,7 +374,7 @@ def preprocess_rst(text: str, resolver: RoleResolver) -> str:
 # Post-processing: clean up pandoc's gfm output.
 # ---------------------------------------------------------------------------
 
-DROP_DIV_CLASSES = {"meta", "toctree", "rst-class", "cssclass"}
+DROP_DIV_CLASSES = {"rst-class", "cssclass"}
 BLOCKQUOTE_DIV_CLASSES = {
     "sidebar",
     "note",
@@ -412,9 +462,8 @@ H1_RE = re.compile(r"^#\s", re.MULTILINE)
 
 def add_provenance_header(text: str, docname: str, commit: str, date: str) -> str:
     stripped = text.lstrip("\n")
-    m = H1_RE.match(stripped)
-    if not m:
-        print(f"WARNING: {docname}.md has no H1 as its first line", file=sys.stderr)
+    if not H1_RE.match(stripped):
+        raise ValueError("converted page does not start with an H1")
     header = (
         f"<!--\n"
         f"Source: {live_url(docname)}\n"
@@ -434,7 +483,7 @@ def convert_page(rst_path: Path, pandoc: str, commit: str, date: str) -> tuple[s
     docname = rst_path.stem
     resolver = RoleResolver()
     raw = rst_path.read_text(encoding="utf-8")
-    pre = preprocess_rst(raw, resolver)
+    pre = preprocess_rst(raw, resolver, rst_path.parent)
 
     proc = subprocess.run(
         [pandoc, "-f", "rst", "-t", "gfm", "--wrap=none"],
@@ -488,28 +537,33 @@ def main() -> None:
     parser.add_argument("--date", required=True)
     args = parser.parse_args()
 
-    args.out.mkdir(parents=True, exist_ok=True)
-
     rst_files = sorted(
         p
         for p in args.source.glob("*.rst")
         if p.stem not in SKIP_DOCNAMES
     )
+    if not rst_files:
+        sys.exit(f"error: no .rst pages in {args.source}")
 
-    written: list[tuple[str, str]] = []
+    pages: list[tuple[str, str, str]] = []
     for rst_path in rst_files:
         docname = rst_path.stem
         if docname not in PAGES:
             raise RuntimeError(
                 f"{rst_path.name} is not registered in PAGES; add it before converting."
             )
-        md, title = convert_page(rst_path, args.pandoc, args.commit, args.date)
-        out_path = args.out / f"{docname}.md"
-        out_path.write_text(md, encoding="utf-8")
-        written.append((docname, title))
-        print(f"  {out_path.name:32s} <- {rst_path.name}")
+        try:
+            md, title = convert_page(rst_path, args.pandoc, args.commit, args.date)
+        except ValueError as exc:
+            sys.exit(f"error: {rst_path.name}: {exc}")
+        pages.append((docname, title, md))
 
-    write_sources_md(args.out, sorted(written))
+    args.out.mkdir(parents=True, exist_ok=True)
+    for docname, _, md in pages:
+        (args.out / f"{docname}.md").write_text(md, encoding="utf-8")
+        print(f"  {docname + '.md':32s} <- {docname}.rst")
+
+    write_sources_md(args.out, sorted((docname, title) for docname, title, _ in pages))
     print(f"  {'SOURCES.md':32s} <- (generated)")
 
 

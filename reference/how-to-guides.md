@@ -1,7 +1,7 @@
 <!--
 Source: https://diataxis.fr/how-to-guides/
-Upstream commit: 957c09ca40b4a1edc23874f713e01937d50d54d5
-Converted: 2026-09-23
+Upstream commit: 6834e5d275f76e693d8997ae8c0eaae26a95a4aa
+Converted: 2026-12-22
 -->
 
 # How-to guides
@@ -14,7 +14,7 @@ A how-to guide helps the user get something done, correctly and safely; it guide
 
 It's concerned with *work* - navigating from one side to the other of a real-world problem-field.
 
-*Figure: overview-how-to.png*
+*Figure: How-to guides.* How-to guides direct action, and serve the application of skill. They are goal-oriented.
 
 Examples could be: *how to calibrate the radar array*; *how to use fixtures in pytest*; *how to configure reconnection back-off policies*. On the other hand, *how to build a web application* is not - that's not addressing a specific goal or problem, it's a vastly open-ended sphere of skill.
 
@@ -28,7 +28,7 @@ Well-written how-to guides that address the right questions are likely to be the
 
 **How-to guides must be written from the perspective of the user, not of the machinery.** A how-to guide represents something that someone needs to get done. It's defined in other words by the needs of a user. Every how-to guide should answer to a human project, in other words. It should show what the human needs to do, with the tools at hand, to obtain the result they need.
 
-This is in strong contrast to common pattern for how-to guides that often prevails, in which how-to guides are defined by operations that can be performed with a tool or system. The problem with this latter pattern is that it offers little value to the user; it is not addressed to any need the user has. Instead, it's focused on the tool, on taking the machinery through its motions.
+This is in strong contrast to the common pattern for how-to guides that often prevails, in which how-to guides are defined by operations that can be performed with a tool or system. The problem with this latter pattern is that it offers little value to the user; it is not addressed to any need the user has. Instead, it's focused on the tool, on taking the machinery through its motions.
 
 This is fundamentally a distinction of *meaningfulness*. Meaning is given by purpose and need. There is no purpose or need in the functionality of a machine. It is merely a series of causes and effects, inputs and outputs.
 
@@ -64,7 +64,7 @@ In another confusion, how-to guides are often construed merely as procedural gui
 
 ## Key principles
 
-A how to-guide is concerned with work - a task or problem, with a practical goal. *Maintain focus on that goal*.
+A how-to guide is concerned with work - a task or problem, with a practical goal. *Maintain focus on that goal*.
 
 > **How-to characteristics**
 >

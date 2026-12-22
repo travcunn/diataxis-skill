@@ -1,7 +1,7 @@
 <!--
 Source: https://diataxis.fr/reference/
-Upstream commit: 957c09ca40b4a1edc23874f713e01937d50d54d5
-Converted: 2026-09-23
+Upstream commit: 6834e5d275f76e693d8997ae8c0eaae26a95a4aa
+Converted: 2026-12-22
 -->
 
 # Reference
@@ -12,13 +12,13 @@ Reference guides are **technical descriptions** of the machinery and how to oper
 
 Reference material contains *propositional or theoretical* knowledge that a user looks to in their *work*.
 
-The only purpose of a reference guide is to describe, as succinctly as possible, and in an orderly way. Whereas the content of tutorials and how-to guides are led by needs of the user, reference material is led by the product it describes.
+The only purpose of a reference guide is to describe, as succinctly as possible, and in an orderly way. Whereas the content of tutorials and how-to guides is led by the needs of the user, reference material is led by the product it describes.
 
-*Figure: overview-reference.png*
+*Figure: Reference.* Reference describes what is, and serves the application of skill. It is information-oriented.
 
 In the case of software, reference guides describe the software itself - APIs, classes, functions and so on - and how to use them.
 
-Your users need reference material because they need truth and certainty - firm platforms on which to stand while they work. Good technical reference is essential to provide users with the confidence to do their work.
+Your users need reference material because they need truth and certainty - firm platforms on which to stand while they apply their skill. Good technical reference is essential to provide users with the confidence to do their work.
 
 ------------------------------------------------------------------------
 

@@ -1,14 +1,16 @@
 <!--
 Source: https://diataxis.fr/reference-explanation/
-Upstream commit: 957c09ca40b4a1edc23874f713e01937d50d54d5
-Converted: 2026-09-23
+Upstream commit: 6834e5d275f76e693d8997ae8c0eaae26a95a4aa
+Converted: 2026-12-22
 -->
 
 # The difference between reference and explanation
 
 Explanation and reference both belong to the *theory* half of the Diátaxis map - they don't contain steps to guide the reader, they contain theoretical knowledge.
 
-The difference between them is - just as in the difference between tutorials and how-to guides - the difference between the *acquisition* of skill and knowledge, and its *application*. In other words it's the distinction between *study* and *work*.
+The difference between them is - just as in the difference between tutorials and how-to guides - the difference between the *development* of skill and knowledge, and its *application*. In other words it's the distinction between *study* and *work*.
+
+*Figure: Reference and explanation.* Reference and explanation both describe what is. Reference serves the application of skill, but explanation serves the development of skill. They are information-oriented and understanding-oriented respectively.
 
 ## A straightforward distinction, *mostly*
 
@@ -26,7 +28,7 @@ Imagine asking a friend, while out for a walk or over a drink, **Can you tell me
 
 ### ... but intuition isn't reliable enough
 
-Mostly we can rely safely on intuition to manage the distinction between reference and explanations. But only *mostly* - because it's also quite easy to slip between one form and the other.
+Mostly we can rely safely on intuition to manage the distinction between reference and explanation. But only *mostly* - because it's also quite easy to slip between one form and the other.
 
 It usually happens while writing reference material that starts to become expansive. For example, it's perfectly reasonable to include illustrative examples in reference (just as an encyclopaedia might contain illustrations) - but examples are fun things to develop, and it can be tempting to develop them into explanation (using them to say *why*, or show *what if*, or how it came to be).
 
@@ -40,8 +42,8 @@ These are two very fundamentally different *needs* of the reader, that reflect h
 
 > To help avoid being misled by intuition, see [The compass](compass.md).
 
-**Reference** is what a user needs in order help *apply* knowledge and skill, while they are working.
+**Reference** is what a user needs in order to help *apply* knowledge and skill, while they are working.
 
-**Explanation** is what someone will turn to to help them *acquire* knowledge and skill - "study".
+**Explanation** is what someone will turn to to help them *develop* knowledge and skill - "study".
 
 Understanding those two relationships and responding to the needs in them is the key to creating effective reference and explanation.

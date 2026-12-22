@@ -1,14 +1,14 @@
 <!--
 Source: https://diataxis.fr/compass/
-Upstream commit: 957c09ca40b4a1edc23874f713e01937d50d54d5
-Converted: 2026-09-23
+Upstream commit: 6834e5d275f76e693d8997ae8c0eaae26a95a4aa
+Converted: 2026-12-22
 -->
 
 # The compass
 
-*Figure: diataxis.png*
+*Figure: The Diátaxis map of documentation types.* The map is defined by two axes that divide it into four quadrants. Above and below, documentation that directs actions versus documentation that describes what is the case. Left and right, documentation that serves development of skill versus documentation that serves application of skill. This gives us four kinds of documentation. Top left: learning-oriented tutorials. Top right: goal-oriented how-to guides. Bottom right: information-oriented reference. Bottom left: understanding-oriented explanation.
 
-The Diátaxis map is an effective reminder of the different kinds of documentation and their relationship, and it accords well with intuitions about documentation.
+[The Diátaxis map](map.md) is an effective reminder of the different kinds of documentation and their relationship, and it accords well with intuitions about documentation.
 
 However intuition is not always to be relied upon. Often when working with documentation, an author is faced with the question: *what form of documentation is this?* or *what form of documentation is needed here?* - and no obvious, intuitive answer.
 
@@ -20,14 +20,14 @@ The Diátaxis compass is something like a truth-table or decision-tree of docume
 
 | If the content... | ...and serves the user's... | ...then it must belong to... |
 |-------------------|-----------------------------|------------------------------|
-| informs action    | acquisition of skill        | a tutorial                   |
-| informs action    | application of skill        | a how-to guide               |
-| informs cognition | application of skill        | reference                    |
-| informs cognition | acquisition of skill        | explanation                  |
+| directs action    | development of skill        | a tutorial                   |
+| directs action    | application of skill        | a how-to guide               |
+| describes what is | application of skill        | reference                    |
+| describes what is | development of skill        | explanation                  |
 
 The compass can be applied equally to user situations that need documentation, or to documentation itself that perhaps needs to be moved or improved. Like many good tools, it's surprisingly banal.
 
-To use the compass, just two questions need to be asked: *action or cognition?* *acquisition or application?*
+To use the compass, just two questions need to be asked: *direction or description?* *development or application of skill?*
 
 And it yields the answer.
 
@@ -37,16 +37,16 @@ The compass is particularly effective when you think that you (or even the docum
 
 Especially when you are trying to find your initial bearings, use the compass's terms flexibly; don't get fixated on the exact names.
 
-- *action*: practical steps, doing
-- *cognition*: theoretical or propositional knowledge, thinking
-- *acquisition*: study
-- *application*: work
+- *directs action*: practical steps, doing
+- *describes what is*: theoretical or propositional knowledge, thinking
+- *development of skill*: study, acquisition
+- *application of skill*: work
 
 And the questions themselves can also be used in different ways:
 
-- Do I think I am writing for *x* or *y*?
+- Do I think I am writing for purpose *x* or *y*?
 - Is this writing in front of me engaged in *x* or *y*?
 - Does the user need *x* or *y*?
-- Do I want to *x* or *y*?
+- Do I want to have the effect *x* or *y*?
 
 And try applying them close-up, at the level of sentences and words, or from a wider perspective, considering an entire document.

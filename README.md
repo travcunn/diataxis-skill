@@ -32,6 +32,12 @@ bash update.sh
 
 The script shallow-clones the upstream repository and regenerates every page in `reference/`. It needs `python3` and `pandoc` on `PATH`.
 
+If upstream uses markup that `convert.py` does not handle, the script names the page and the directive, exits with an error, and leaves `reference/` unchanged. Add the directive to `convert.py`, add a test to `test_convert.py`, and run the tests:
+
+```
+python3 -m unittest
+```
+
 ## License and attribution
 
 The Diataxis text in `reference/` is by Daniele Procida and is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It was converted from the [diataxis-documentation-framework](https://github.com/evildmp/diataxis-documentation-framework) repository. `SKILL.md` adapts that text and carries the same license, as do the conversion scripts in this repository.

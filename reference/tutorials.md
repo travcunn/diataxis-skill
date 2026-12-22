@@ -1,7 +1,7 @@
 <!--
 Source: https://diataxis.fr/tutorials/
-Upstream commit: 957c09ca40b4a1edc23874f713e01937d50d54d5
-Converted: 2026-09-23
+Upstream commit: 6834e5d275f76e693d8997ae8c0eaae26a95a4aa
+Converted: 2026-12-22
 -->
 
 # Tutorials
@@ -12,9 +12,9 @@ A tutorial is an **experience** that takes place under the guidance of a tutor. 
 
 A tutorial is a *practical activity*, in which the student learns by doing something meaningful, towards some achievable goal.
 
-A tutorial serves the user's *acquisition* of skills and knowledge - their study. Its purpose is not to help the user get something done, but to help them learn.
+A tutorial serves the user's *development* of skills and knowledge - their study. Its purpose is not to help the user get something done, but to help them learn.
 
-*Figure: overview-tutorials.png*
+*Figure: Tutorials.* Tutorials direct action, and serve the development of skill. They are learning-oriented.
 
 A tutorial in other words is a lesson.
 
@@ -74,7 +74,7 @@ Still, there are straightforward, effective ways to address the problems of peda
 > - choices
 > - information
 
-The first rule of teaching is simply: **don't try to teach**. Your job, as a teacher, is to provide the learner with an experience that will allow them to learn. A teacher inevitably feels a kind of anxiety to impart knowledge and understanding, but if you give into it and try to teach by telling and explaining, you will jeopardise the learning experience.
+The first rule of teaching is simply: **don't try to teach**. Your job, as a teacher, is to provide the learner with an experience that will allow them to learn. A teacher inevitably feels a kind of anxiety to impart knowledge and understanding, but if you give in to it and try to teach by telling and explaining, you will jeopardise the learning experience.
 
 Instead, *allow learning to take place*, and trust that it will. Give your learner things to *do*, through which they can learn. Only your pupil can learn. Sadly, however much you desire it, you will not be able to learn for your pupil. You cannot make them learn. All you can do is make it so *they* can learn.
 

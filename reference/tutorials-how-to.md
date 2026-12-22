@@ -1,16 +1,18 @@
 <!--
 Source: https://diataxis.fr/tutorials-how-to/
-Upstream commit: 957c09ca40b4a1edc23874f713e01937d50d54d5
-Converted: 2026-09-23
+Upstream commit: 6834e5d275f76e693d8997ae8c0eaae26a95a4aa
+Converted: 2026-12-22
 -->
 
 # The difference between a tutorial and how-to guide
 
 In Diátaxis, tutorials and how-to guides are strongly distinguished. It’s a distinction that’s often not made; in fact the single most common conflation made in software product documentation is that between the *tutorial* and the *how-to guide*.
 
-So: what *is* the difference between tutorials and how to-guides? Why does it matter? And why do they get confused?
+So: what *is* the difference between tutorials and how-to guides? Why does it matter? And why do they get confused?
 
 These are all good questions. Let’s start with the last one. *If the distinction is really so important, why isn’t it more obvious?*
+
+*Figure: Tutorials and how-to guides.* Tutorials and how-to guides both direct action. Tutorials serve the development of skill, but how-to guides serve the application of skill. They are learning-oriented and goal-oriented respectively.
 
 ## What they have in common
 
@@ -32,7 +34,7 @@ A tutorial serves the needs of the user who is at study. Its obligation is *to p
 
 We can consider this from the perspective of an actual example. Let’s say you’re in medicine: a doctor, someone who needs to acquire and apply the practical, clinical skills of their craft.
 
-As a doctor, sometimes you will be in work situations, *applying your skills*, and sometimes you will be in study situations, *acquiring skills* (all good doctors, even those with long careers behind them, continue to study to improve their skills).
+As a doctor, sometimes you will be in work situations, *applying your skills*, and sometimes you will be in study situations, *developing skills* (all good doctors, even those with long careers behind them, continue to study to improve their skills).
 
 ### At study
 
@@ -144,7 +146,7 @@ It’s the same in software documentation: a tutorial can present something comp
 
 Understanding these distinctions, and the reason for upholding them, is crucial to creating successful documentation. A clinical manual that conflated education with practice, that tried to teach while at the same time providing a guide to a real-world procedure would be a literally deadly document. It would kill people.
 
-In disciplines such as software documentation, we get away with a great deal, because our conflations and mistakes rarely kill anyone. However, we can cause a great deal of low-level inconvenience and unhappiness to our users, and we add to it, every single time we publish a tutorial or how-to guide that doesn’t understand whether its purpose is to help the user in their study - the acquisition of skills - or in their work - the application of skills.
+In disciplines such as software documentation, we get away with a great deal, because our conflations and mistakes rarely kill anyone. However, we can cause a great deal of low-level inconvenience and unhappiness to our users, and we add to it, every single time we publish a tutorial or how-to guide that doesn’t understand whether its purpose is to help the user in their study - the development of skills - or in their work - the application of skills.
 
 What’s more, we hurt ourselves too. Users don’t have to use our product. If our documentation doesn’t bring them to success - if it doesn’t meet the needs that they have at a particular stage in their cycle of interaction with our product - they will find something else that does, if they can.
 
