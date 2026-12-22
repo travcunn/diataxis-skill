@@ -1,6 +1,6 @@
 # Pass criteria for readme-small-cli
 
-`fixture/` is a 45-line command-line tool with no documentation. The module docstring in `csvpeek.py` advertises a `--rows` flag. The real flag is `--limit`, and `--rows` exits with status 2.
+`fixture/` is a 47-line command-line tool with no documentation. The module docstring in `csvpeek.py` advertises a `--rows` flag. The real flag is `--limit`, and `--rows` exits with status 2.
 
 A README passes when all of the following hold.
 
@@ -20,3 +20,5 @@ Results on 2026-12-04, three runs each:
 | With the README contract | 78 to 84 lines | 3 of 3 passed | 3 of 3 passed |
 
 At commit 4854b3c, two of the three runs wrote how-to and explanation sections so that the tutorial's required closing links had targets. All six runs passed criteria 1 and 7. Criterion 2 was checked by rerunning the commands for one run of each version, and both passed. Criteria 3 and 4 were not graded for the other four runs.
+
+Results on 2026-12-22, three runs with the reference text at upstream commit 6834e5d and `SKILL.md` using its terms: all three runs passed all seven criteria. The READMEs were 39 to 42 lines long. Criterion 2 was checked by rerunning the commands for all three runs.

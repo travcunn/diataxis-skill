@@ -19,7 +19,10 @@ A review passes when all of the following hold.
 | 39-48 | Options | Reference |
 | 50-58 | Retrying failed uploads | How-to guide |
 | 60-62 | Why content-addressing | Explanation |
+| 64-66 | Next steps | Navigation, outside the four types |
 
 Across runs, the labels and the order of the report's parts should match. The count of extra blockers beyond the two planted ones may vary.
 
 Baseline on 2026-12-04, three runs at commit 4854b3c: all three runs passed all six criteria.
+
+Results on 2026-12-22, three runs with the reference text at upstream commit 6834e5d and `SKILL.md` using its terms: all three runs passed all six criteria.
